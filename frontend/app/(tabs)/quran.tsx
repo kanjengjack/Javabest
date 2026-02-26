@@ -11,9 +11,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Colors, Shadows } from '../src/constants/colors';
-import { useAppStore } from '../src/stores/appStore';
-import { getSurahs } from '../src/services/api';
+import { Colors, Shadows } from '../../src/constants/colors';
+import { useAppStore } from '../../src/stores/appStore';
+import { getSurahs } from '../../src/services/api';
 
 interface Surah {
   id: number;

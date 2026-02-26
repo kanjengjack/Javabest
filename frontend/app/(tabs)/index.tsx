@@ -12,12 +12,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { Colors, Shadows } from '../src/constants/colors';
-import { useAppStore } from '../src/stores/appStore';
-import { getPrayerTimes, getDailyVerse } from '../src/services/api';
-import { PrayerTimeCard } from '../src/components/PrayerTimeCard';
-import { DailyVerse } from '../src/components/DailyVerse';
-import { CountdownTimer } from '../src/components/CountdownTimer';
+import { Colors, Shadows } from '../../src/constants/colors';
+import { useAppStore } from '../../src/stores/appStore';
+import { getPrayerTimes, getDailyVerse } from '../../src/services/api';
+import { PrayerTimeCard } from '../../src/components/PrayerTimeCard';
+import { DailyVerse } from '../../src/components/DailyVerse';
+import { CountdownTimer } from '../../src/components/CountdownTimer';
 
 const PRAYER_CONFIG = [
   { key: 'Fajr', name: 'Subuh', nameEn: 'Fajr', icon: 'moon', color: Colors.fajr },

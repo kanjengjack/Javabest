@@ -10,8 +10,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Colors, Shadows } from '../src/constants/colors';
-import { useAppStore } from '../src/stores/appStore';
+import { Colors, Shadows } from '../../src/constants/colors';
+import { useAppStore } from '../../src/stores/appStore';
 
 const MENU_ITEMS = [
   {

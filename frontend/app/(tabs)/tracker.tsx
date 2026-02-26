@@ -11,9 +11,9 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
-import { Colors, Shadows } from '../src/constants/colors';
-import { useAppStore } from '../src/stores/appStore';
-import { getTracker, updateTracker, getTrackerHistory } from '../src/services/api';
+import { Colors, Shadows } from '../../src/constants/colors';
+import { useAppStore } from '../../src/stores/appStore';
+import { getTracker, updateTracker, getTrackerHistory } from '../../src/services/api';
 
 interface TrackerItem {
   key: string;

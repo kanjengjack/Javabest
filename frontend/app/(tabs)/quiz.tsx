@@ -10,9 +10,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors, Shadows } from '../src/constants/colors';
-import { useAppStore } from '../src/stores/appStore';
-import { getQuizQuestions, submitQuizScore } from '../src/services/api';
+import { Colors, Shadows } from '../../src/constants/colors';
+import { useAppStore } from '../../src/stores/appStore';
+import { getQuizQuestions, submitQuizScore } from '../../src/services/api';
 
 const CATEGORIES = [
   { key: 'fiqh', name: 'Fiqh', nameEn: 'Islamic Jurisprudence', icon: 'book', color: Colors.info },
