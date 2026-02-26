@@ -542,7 +542,7 @@ async def get_prayer_times(lat: float, lng: float, method: int = 2):
     """Get prayer times based on location using Aladhan API"""
     try:
         today = datetime.now()
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=30.0) as client:
             response = await client.get(
                 f"https://api.aladhan.com/v1/timings/{int(today.timestamp())}",
                 params={
@@ -553,7 +553,7 @@ async def get_prayer_times(lat: float, lng: float, method: int = 2):
             )
             data = response.json()
             
-            if data['code'] == 200:
+            if data.get('code') == 200:
                 timings = data['data']['timings']
                 date_info = data['data']['date']
                 
