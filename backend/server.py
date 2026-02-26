@@ -680,7 +680,11 @@ async def get_calendar(year: int, month: int):
     try:
         async with httpx.AsyncClient() as client:
             response = await client.get(
-                f"https://api.aladhan.com/v1/gpiCalendar/{year}/{month}"
+                f"https://api.aladhan.com/v1/calendar",
+                params={
+                    "month": month,
+                    "year": year
+                }
             )
             data = response.json()
             
