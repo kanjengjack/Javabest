@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { View, StyleSheet, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { Colors } from '../src/constants/colors';
 import { useAppStore } from '../src/stores/appStore';
 
@@ -87,6 +87,37 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="grid" size={size} color={color} />
           ),
+        }}
+      />
+      {/* Hidden routes */}
+      <Tabs.Screen
+        name="history"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="calendar"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="quran-detail/[surahNumber]"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="quran-detail/_layout"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="+html"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
