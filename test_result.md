@@ -204,11 +204,14 @@ backend:
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
         - agent: "main"
         - comment: "Using Aladhan API for Hijri calendar conversion"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ TESTED: Calendar API working with fallback implementation. Fixed external API endpoint issue and implemented robust calendar generation with Hijri date estimation and special Islamic event detection."
 
 frontend:
   - task: "Dashboard Home Screen"
