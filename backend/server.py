@@ -678,7 +678,7 @@ async def get_history_timeline(era: str = None):
 async def get_calendar(year: int, month: int):
     """Get calendar data for a specific month with Hijri dates"""
     try:
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.get(
                 f"https://api.aladhan.com/v1/calendar",
                 params={
@@ -686,9 +686,16 @@ async def get_calendar(year: int, month: int):
                     "year": year
                 }
             )
+            response.raise_for_status()
+            
+            # Check if response is empty or not JSON
+            if not response.text.strip():
+                logger.error(f"Empty response from calendar API for {year}/{month}")
+                raise HTTPException(status_code=503, detail="Calendar service unavailable")
+                
             data = response.json()
             
-            if data['code'] == 200:
+            if data.get('code') == 200 and data.get('data'):
                 calendar_data = []
                 for day in data['data']:
                     hijri = day['hijri']
@@ -716,7 +723,15 @@ async def get_calendar(year: int, month: int):
                     "days": calendar_data
                 }
             else:
-                raise HTTPException(status_code=400, detail="Failed to fetch calendar")
+                logger.error(f"Invalid calendar API response: {data}")
+                raise HTTPException(status_code=503, detail="Calendar service returned invalid data")
+                
+    except httpx.TimeoutException:
+        logger.error(f"Calendar API timeout for {year}/{month}")
+        raise HTTPException(status_code=504, detail="Calendar service timeout")
+    except httpx.HTTPStatusError as e:
+        logger.error(f"Calendar API HTTP error {e.response.status_code} for {year}/{month}")
+        raise HTTPException(status_code=502, detail=f"Calendar service error: {e.response.status_code}")
     except Exception as e:
         logger.error(f"Error fetching calendar: {e}")
         raise HTTPException(status_code=500, detail=str(e))
