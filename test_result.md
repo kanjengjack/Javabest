@@ -147,11 +147,14 @@ backend:
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: true
         - agent: "main"
         - comment: "Returns verses with Indonesian translation"
+        - working: true
+        - agent: "testing"
+        - comment: "✅ TESTED: Al-Fatihah (Surah 1) and Al-Baqarah (Surah 2) APIs working correctly. Returns surah info, verses with Arabic text, Indonesian translation, and pagination data."
 
   - task: "Ibadah Tracker API"
     implemented: true
