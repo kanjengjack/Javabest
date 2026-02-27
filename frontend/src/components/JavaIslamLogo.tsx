@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useFonts, Cinzel_700Bold, Cinzel_400Regular } from '@expo-google-fonts/cinzel';
+import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
 import { Colors } from '../constants/colors';
 
 interface LogoProps {
@@ -8,40 +10,83 @@ interface LogoProps {
 }
 
 export const JavaIslamLogo: React.FC<LogoProps> = ({ size = 'medium', light = false }) => {
+  const [fontsLoaded] = useFonts({
+    Cinzel_700Bold,
+    Cinzel_400Regular,
+    Amiri_400Regular,
+    Amiri_700Bold,
+  });
+
   const sizes = {
-    small: { main: 20, sub: 10, star: 8 },
-    medium: { main: 32, sub: 14, star: 12 },
-    large: { main: 48, sub: 18, star: 16 },
+    small: { main: 18, sub: 10, ornament: 12 },
+    medium: { main: 28, sub: 14, ornament: 16 },
+    large: { main: 42, sub: 18, ornament: 22 },
   };
 
   const s = sizes[size];
   const textColor = light ? Colors.pureWhite : Colors.deepBlue;
   const accentColor = Colors.gold;
 
+  // Fallback while fonts are loading
+  if (!fontsLoaded) {
+    return (
+      <View style={styles.container}>
+        <Text style={[styles.fallbackText, { fontSize: s.main, color: textColor }]}>
+          JavaIslam
+        </Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
+      {/* Decorative Top Ornament */}
+      <Text style={[styles.ornament, { fontSize: s.ornament, color: accentColor }]}>
+        ✧ ❈ ✧
+      </Text>
+      
+      {/* Main Logo Text */}
       <View style={styles.logoRow}>
-        {/* Decorative Star */}
-        <Text style={[styles.star, { fontSize: s.star, color: accentColor }]}>✦</Text>
-        
-        {/* Main Logo Text */}
-        <View style={styles.textContainer}>
-          <Text style={[styles.javaText, { fontSize: s.main, color: textColor }]}>
-            Java
-          </Text>
-          <Text style={[styles.islamText, { fontSize: s.main, color: accentColor }]}>
-            Islam
-          </Text>
-        </View>
-        
-        {/* Decorative Star */}
-        <Text style={[styles.star, { fontSize: s.star, color: accentColor }]}>✦</Text>
+        <Text style={[
+          styles.javaText, 
+          { 
+            fontSize: s.main, 
+            color: textColor,
+            fontFamily: 'Cinzel_400Regular',
+          }
+        ]}>
+          JAVA
+        </Text>
+        <Text style={[
+          styles.islamText, 
+          { 
+            fontSize: s.main, 
+            color: accentColor,
+            fontFamily: 'Cinzel_700Bold',
+          }
+        ]}>
+          ISLAM
+        </Text>
       </View>
       
-      {/* Arabic Bismillah underneath */}
-      <Text style={[styles.arabic, { fontSize: s.sub, color: light ? 'rgba(255,255,255,0.8)' : Colors.textSecondary }]}>
-        بِسْمِ اللَّهِ
+      {/* Arabic Bismillah */}
+      <Text style={[
+        styles.arabic, 
+        { 
+          fontSize: s.sub + 4, 
+          color: light ? 'rgba(255,255,255,0.9)' : Colors.textSecondary,
+          fontFamily: 'Amiri_700Bold',
+        }
+      ]}>
+        بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
       </Text>
+
+      {/* Decorative Bottom Line */}
+      <View style={styles.decorativeLine}>
+        <View style={[styles.line, { backgroundColor: accentColor }]} />
+        <Text style={[styles.diamond, { color: accentColor }]}>◆</Text>
+        <View style={[styles.line, { backgroundColor: accentColor }]} />
+      </View>
     </View>
   );
 };
@@ -52,26 +97,39 @@ const styles = StyleSheet.create({
   },
   logoRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-  },
-  textContainer: {
-    flexDirection: 'row',
     alignItems: 'baseline',
   },
   javaText: {
-    fontWeight: '300',
-    letterSpacing: 2,
-    fontStyle: 'italic',
+    letterSpacing: 4,
+    marginRight: 4,
   },
   islamText: {
-    fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 3,
   },
-  star: {
-    marginHorizontal: 8,
+  ornament: {
+    marginBottom: 4,
+    letterSpacing: 8,
   },
   arabic: {
-    marginTop: 2,
-    letterSpacing: 2,
+    marginTop: 6,
+    letterSpacing: 1,
+  },
+  decorativeLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8,
+    width: '80%',
+  },
+  line: {
+    flex: 1,
+    height: 1,
+  },
+  diamond: {
+    marginHorizontal: 10,
+    fontSize: 8,
+  },
+  fallbackText: {
+    fontWeight: '700',
+    letterSpacing: 3,
   },
 });
